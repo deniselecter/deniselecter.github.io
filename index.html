@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FW SOLUTIONS INFORMATICA LTDA — Varejo de Eletrônicos & Eletrodomésticos</title>
+  <meta name="description" content="FW SOLUTIONS INFORMATICA LTDA — loja especializada em eletrônicos, periféricos e soluções para casa conectada. Varejo responsável, assistência confiável e experiência omnicanal." />
+  <meta name="color-scheme" content="light dark" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!--
+    Projeto: Site institucional estático (single-file)
+    Empresa: FW SOLUTIONS INFORMATICA LTDA
+    E-mail: denise@fwsolutionsinformati
+    Tema: Electronics and Appliance Retailers | Retail Trade
+    Observações de conformidade:
+      - Sem campo de telefone na página ou no formulário (Apple Developer Guidelines)
+      - Formulário acessível com rótulos, sem coleta de dados sensíveis
+      - Feedback de envio não intrusivo via modal confirmatório
+      - Conteúdo em PT-BR (Brasil)
+      - Foco em UX limpo, navegação com rolagem suave, contraste AA
+  -->
+  <style>
+    /* =======================  Design Tokens ======================= */
+    :root{
+      --bg:#0b0e13;            /* fundo principal */
+      --panel:#121821;         /* painéis, cartões */
+      --ink:#e7edf6;           /* texto principal em fundo escuro */
+      --muted:#a8b3c7;         /* texto secundário */
+      --brand:#4cc9f0;         /* destaque/links primários */
+      --brand-strong:#00b3e6;  /* hover do destaque */
+      --accent:#ffd166;        /* acentos sutis (ícones, badges) */
+      --ok:#22c55e;            /* sucesso */
+      --warn:#f59e0b;          /* aviso */
+      --err:#ef4444;           /* erro */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius: 10px;
+      --maxw: 1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell,
+                   Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--ink);
+      background:radial-gradient(1000px 600px at 70% 10%, rgba(76,201,240,.12), transparent 60%),
+                 radial-gradient(800px 500px at 0% 90%, rgba(255,209,102,.10), transparent 55%),
+                 var(--bg) fixed;
+      line-height:1.65;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    a{color:var(--brand); text-decoration:none}
+    a:hover{color:var(--brand-strong); text-decoration:underline}
+
+    .container{max-width:var(--maxw); margin-inline:auto; padding:0 24px}
+
+    /* =======================  Header & Nav ======================= */
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter: saturate(180%) blur(10px);
+      background:rgba(13,16,22,.6); border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; min-height:68px}
+    .brand{display:flex; align-items:center; gap:12px}
+    .brand__logo{
+      width:42px; height:42px; border-radius:10px; display:grid; place-items:center;
+      background: linear-gradient(135deg, #00b3e6, #4cc9f0);
+      box-shadow: var(--shadow);
+      font-weight:700; color:#001219;
+    }
+    .brand__name{font-weight:800; letter-spacing:.2px}
+    .menu{display:flex; gap:18px; flex-wrap:wrap}
+    .menu a{padding:10px 14px; border-radius:10px; transition:.2s ease background}
+    .menu a:hover{background:rgba(255,255,255,.06); text-decoration:none}
+    .cta{
+      border:1px solid rgba(255,255,255,.18); padding:10px 14px; border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+    }
+
+    /* =======================  Hero ======================= */
+    .hero{
+      position:relative; isolation:isolate; min-height:72vh; display:grid; place-items:center;
+      background:
+        linear-gradient(rgba(8,12,18,.65), rgba(8,12,18,.80)),
+        url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2400&q=80') center/cover no-repeat;
+    }
+    .hero__inner{padding:96px 0; text-align:center}
+    .eyebrow{display:inline-flex; align-items:center; gap:10px; padding:6px 10px; border-radius:999px;
+      background:rgba(0,179,230,.15); color:#b8ecff; font-weight:600; font-size:.95rem; letter-spacing:.3px}
+    .hero h1{font-size: clamp(2rem, 4vw, 3.2rem); margin:18px 0 12px 0}
+    .hero p{max-width:860px; margin:0 auto 20px auto; color:var(--muted)}
+    .actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:10px}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:12px;
+      background:linear-gradient(135deg, #00b3e6, #4cc9f0); color:#001219; font-weight:700; border:0;
+      cursor:pointer; transition: transform .15s ease; box-shadow: var(--shadow)
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn--ghost{background:transparent; border:1px solid rgba(255,255,255,.18); color:var(--ink)}
+
+    /* =======================  Sections ======================= */
+    section{padding:84px 0}
+    .section__head{display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:28px}
+    .section__eyebrow{color:var(--accent); font-weight:800; letter-spacing:.2px; text-transform:uppercase; font-size:.85rem}
+    .section__title{font-size: clamp(1.5rem, 3.5vw, 2.4rem); margin:6px 0 10px 0}
+    .section__desc{color:var(--muted); max-width:840px}
+
+    .grid{display:grid; gap:24px}
+    .grid--3{grid-template-columns: repeat(3, minmax(0,1fr))}
+    .grid--2{grid-template-columns: repeat(2, minmax(0,1fr))}
+    @media (max-width: 960px){.grid--3{grid-template-columns:1fr 1fr}}
+    @media (max-width: 720px){.grid--3,.grid--2{grid-template-columns:1fr}}
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.10); border-radius:var(--radius-xl); padding:22px; box-shadow:var(--shadow);
+    }
+    .card h3{margin:0 0 6px 0}
+    .card p{margin:0; color:var(--muted)}
+    .badge{display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); font-weight:700}
+
+    /* =======================  Lists, Steps and Highlights ======================= */
+    .bullets{list-style:none; padding:0; margin:0; display:grid; gap:14px}
+    .bullets li{display:flex; gap:12px; align-items:flex-start}
+    .dot{width:10px; height:10px; margin-top:9px; border-radius:50%; background:var(--accent)}
+
+    .steps{display:grid; gap:22px}
+    .step{display:grid; grid-template-columns: 56px 1fr; gap:18px; align-items:start; background:rgba(255,255,255,.03); padding:18px; border-radius:16px; border:1px solid rgba(255,255,255,.08)}
+    .step__num{width:56px; height:56px; border-radius:14px; display:grid; place-items:center; font-weight:800; color:#001219;
+      background:linear-gradient(135deg, #ffd166, #ffeca8)}
+
+    /* =======================  Footer ======================= */
+    footer{padding:50px 0; border-top:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.02)}
+    .foot{display:grid; gap:14px}
+    .foot small{color:var(--muted)}
+
+    /* =======================  Modal (Contato + Confirmação) ======================= */
+    .modal{position:fixed; inset:0; display:none; place-items:center; background:rgba(5,8,12,.72); z-index:100}
+    .modal[aria-hidden="false"]{display:grid}
+    .dialog{width:min(720px, 96vw); border-radius:var(--radius-xl); background:var(--panel); box-shadow: var(--shadow); border:1px solid rgba(255,255,255,.1)}
+    .dialog__hd{display:flex; align-items:center; justify-content:space-between; padding:18px 18px 0 18px}
+    .dialog__title{margin:0; font-size:1.35rem}
+    .dialog__bd{padding:18px}
+    .dialog__ft{padding:0 18px 18px 18px; display:flex; justify-content:flex-end; gap:10px}
+    .close{background:transparent; border:0; color:var(--muted); cursor:pointer; font-size:1.2rem}
+
+    form{display:grid; gap:16px}
+    label{font-weight:700}
+    input, textarea{
+      width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.04); color:var(--ink); outline: none;
+    }
+    input:focus, textarea:focus{border-color: var(--brand)}
+    textarea{min-height:120px; resize:vertical}
+
+    .form__row{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+    @media (max-width: 720px){.form__row{grid-template-columns:1fr}}
+
+    .helper{color:var(--muted); font-size:.9rem}
+    .error{color:var(--err); font-weight:700; display:none}
+
+    /* =======================  Utilities ======================= */
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0}
+    .divider{height:1px; background:rgba(255,255,255,.08); margin:20px 0}
+    .spacer{height:14px}
+  </style>
+</head>
+<body>
+  <!-- =======================  Header  ======================= -->
+  <header role="banner">
+    <div class="container nav" aria-label="Navegação principal">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">FW</div>
+        <div class="brand__name" aria-label="FW SOLUTIONS INFORMATICA LTDA">FW SOLUTIONS</div>
+      </div>
+      <nav class="menu" aria-label="Menu">
+        <a href="#sobre" aria-label="Ir para Sobre nós">Sobre</a>
+        <a href="#solucoes" aria-label="Ir para Nossas soluções">Soluções</a>
+        <a href="#destaques" aria-label="Ir para Por que escolher">Por que FW</a>
+        <a href="#processo" aria-label="Ir para Nosso processo">Processo</a>
+        <a href="#contatos" aria-label="Ir para Contatos">Contatos</a>
+        <a class="cta" href="#" id="openContact" aria-haspopup="dialog" aria-controls="contactModal">Fale conosco</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =======================  Hero  ======================= -->
+  <section class="hero" id="inicio" role="region" aria-label="Tela inicial">
+    <div class="container hero__inner">
+      <span class="eyebrow" aria-label="Selo de destaque">Varejo de tecnologia com propósito</span>
+      <h1>Eletrônicos, eletroportáteis e casa conectada — tudo para elevar seu dia a dia</h1>
+      <p>
+        Na FW SOLUTIONS INFORMATICA LTDA, unimos curadoria técnica, preço justo e suporte humano para que você
+        escolha o equipamento certo sem desperdício. Online ou na loja, a mesma experiência clara, segura e consistente.
+      </p>
+      <div class="actions">
+        <a class="btn" href="#solucoes">Explorar soluções</a>
+        <button class="btn btn--ghost" id="openContactHero" aria-haspopup="dialog" aria-controls="contactModal">Solicitar orçamento</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================  Sobre Nós  ======================= -->
+  <section id="sobre" role="region" aria-label="Sobre a FW">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <div class="section__eyebrow">Quem somos</div>
+          <h2 class="section__title">Tecnologia útil, curada por especialistas do varejo</h2>
+        </div>
+        <span class="badge">Desde 2016</span>
+      </div>
+      <p class="section__desc">
+        Somos uma equipe multidisciplinar com raízes no comércio de eletrônicos e no ecossistema de serviços digitais. Atuamos como
+        varejistas e consultores: ajudamos pessoas e empresas a decidir, comprar e manter seus dispositivos com confiança.
+        Nossa curadoria prioriza compatibilidade, eficiência energética e vida útil estendida, reduzindo trocas e ociosidade.
+      </p>
+      <div class="spacer"></div>
+      <div class="grid grid--2">
+        <div class="card">
+          <h3>Foco em experiências, não apenas em SKUs</h3>
+          <p>
+            Em vez de expor um catálogo inflado, conectamos necessidades a soluções testadas em loja-laboratório. Cada linha — do
+            notebook ao aspirador robô — passa por checklists de desempenho, ruído, consumo e pós-venda.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Omnicanal transparente</h3>
+          <p>
+            Oferecemos a mesma política de preços, prazos e suporte no site e no balcão. Retire na loja, receba em casa ou
+            agende configuração assistida. Sem letras miúdas, com atualizações de status claras.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================  Soluções (Serviços/Produtos-âncora)  ======================= -->
+  <section id="solucoes" role="region" aria-label="Soluções e linhas de produtos">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <div class="section__eyebrow">Nossas soluções</div>
+          <h2 class="section__title">Portfólio que combina performance, praticidade e suporte real</h2>
+        </div>
+      </div>
+      <div class="grid grid--3">
+        <article class="card" aria-labelledby="s1">
+          <h3 id="s1">Computação pessoal & periféricos</h3>
+          <p>
+            Laptops otimizados para estudo, home office e criação, monitores calibrados e teclados ergonômicos. Cada conjunto é
+            montado para estabilidade e conforto, com foco em autonomia e silêncio.
+          </p>
+          <p>
+            Incluímos orientações de ciclo de vida: limpeza térmica, troca de pasta, backups e dicas de longevidade. Assim, seu
+            investimento rende por anos.
+          </p>
+          <p>
+            Oferecemos migração de dados assistida e garantia estendida opcional com SLA claro de atendimento.
+          </p>
+        </article>
+        <article class="card" aria-labelledby="s2">
+          <h3 id="s2">Casa inteligente & entretenimento</h3>
+          <p>
+            Smart TVs com painéis verificados, soundbars com equalização dedicada ao seu ambiente e hubs compatíveis com padrões
+            atuais (Matter, Thread, Wi‑Fi 6/7 quando aplicável).
+          </p>
+          <p>
+            Instalamos e deixamos tudo organizado: nomes consistentes, automações simples e perfis de acesso familiares.
+          </p>
+          <p>
+            Entregamos um diagrama de rede e um manual curto de recuperação para sua casa conectada.
+          </p>
+        </article>
+        <article class="card" aria-labelledby="s3">
+          <h3 id="s3">Eletrodomésticos compactos, eficientes</h3>
+          <p>
+            Portáteis para cozinha e limpeza escolhidos por eficiência energética e segurança. Explicamos sinais de desgaste e
+            trocas de filtros para reduzir consumo e imprevistos.
+          </p>
+          <p>
+            Comparamos ruído, potência real e assistência técnica antes de indicar qualquer marca ou modelo.
+          </p>
+          <p>
+            Priorizamos peças disponíveis no Brasil e manuais em português para uma manutenção sem surpresas.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================  Por que escolher a FW  ======================= -->
+  <section id="destaques" role="region" aria-label="Diferenciais da FW">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <div class="section__eyebrow">Diferenciais práticos</div>
+          <h2 class="section__title">Por que escolher a FW SOLUTIONS</h2>
+        </div>
+      </div>
+      <div class="grid grid--3">
+        <div class="card">
+          <h3>Curadoria auditável</h3>
+          <p>
+            Mantemos fichas técnicas públicas por categoria, com critérios de seleção e limitações conhecidas. Você sabe o que
+            está levando e o que não está.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Suporte em linguagem humana</h3>
+          <p>
+            Atendimento sem jargões, com tutoriais curtos e acessíveis. Preferimos resolver na primeira interação e registrar o
+            passo a passo do que foi feito.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Responsabilidade no pós-venda</h3>
+          <p>
+            Política de trocas transparente, acompanhamento de ticket e peças. Indicamos oficinas homologadas quando necessário
+            e intermediamo s o contato.
+          </p>
+        </div>
+      </div>
+      <div class="divider" role="separator" aria-hidden="true"></div>
+      <div class="grid grid--2">
+        <div class="card">
+          <h3>Metas que nos guiam</h3>
+          <ul class="bullets">
+            <li><span class="dot" aria-hidden="true"></span><span>Reduzir devoluções por incompatibilidade em 40% ano a ano.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Aumentar a vida útil média de notebooks vendidos para 5+ anos.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Promover eficiência energética real no uso cotidiano, não só no papel.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>O que nos diferencia</h3>
+          <ul class="bullets">
+            <li><span class="dot" aria-hidden="true"></span><span>Testes práticos em loja e documentação aberta.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Time que combina varejo, TI e suporte doméstico corporativo.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Soluções completas (produto + setup + manual de uso).</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================  Processo (3 etapas)  ======================= -->
+  <section id="processo" role="region" aria-label="Nosso processo">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <div class="section__eyebrow">Como trabalhamos</div>
+          <h2 class="section__title">Processo enxuto em três passos claros</h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step__num" aria-label="Passo 1">1</div>
+          <div>
+            <h3>Entendimento da necessidade</h3>
+            <p>
+              Conversamos por e-mail ou na loja para mapear o uso: estudo, trabalho híbrido, entretenimento ou automação
+              doméstica. Definimos prioridades de desempenho, silêncio e economia de energia.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step__num" aria-label="Passo 2">2</div>
+          <div>
+            <h3>Curadoria e proposta objetiva</h3>
+            <p>
+              Apresentamos 2–3 opções com prós e contras, estimativa de vida útil e plano de manutenção. Nada de empurrar o mais
+              caro: o certo é o que cumpre o objetivo com menos atrito.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step__num" aria-label="Passo 3">3</div>
+          <div>
+            <h3>Configuração assistida e acompanhamento</h3>
+            <p>
+              Fazemos a entrega com setup, criação de backups e dicas de cuidados. Após 30 dias, checamos se está tudo ok e
+              ajustamos o que for preciso sem custo adicional.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================  Call to action secundário  ======================= -->
+  <section id="cta" role="region" aria-label="Chamada para ação">
+    <div class="container">
+      <div class="card">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">Pronto para avançar?</div>
+            <h2 class="section__title">Peça um orçamento sob medida em minutos</h2>
+            <p class="section__desc">Responda a poucas perguntas — a curadoria vem com transparência e sem spam.</p>
+          </div>
+          <button class="btn" id="openContactCta" aria-haspopup="dialog" aria-controls="contactModal">Começar agora</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================  Contatos ======================= -->
+  <section id="contatos" role="region" aria-label="Contatos">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <div class="section__eyebrow">Fale com a gente</div>
+          <h2 class="section__title">Canais oficiais</h2>
+          <p class="section__desc">Preferimos centralizar o atendimento por e‑mail para registrar tudo e agilizar o retorno.</p>
+        </div>
+      </div>
+      <div class="grid grid--2">
+        <div class="card" aria-label="Endereço e e-mail">
+          <h3>Endereço</h3>
+          <p>Rua Canudos, 187</p>
+          <div class="spacer"></div>
+          <h3>E‑mail</h3>
+          <p><a href="mailto:denise@fwsolutionsinformatica.org">denise@fwsolutionsinformatica.org</a></p>
+        </div>
+        <div class="card" aria-label="Ação de contato">
+          <h3>Preferir enviar uma mensagem?</h3>
+          <p>Abra o formulário e descreva sua necessidade. Voltamos em até 1 dia útil.</p>
+          <div class="spacer"></div>
+          <button class="btn" id="openContactFooter" aria-haspopup="dialog" aria-controls="contactModal">Abrir formulário</button>
+          <p class="helper">Sem telefone. Não solicitamos dados sensíveis. Respeitamos sua privacidade.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================  Footer ======================= -->
+  <footer role="contentinfo">
+    <div class="container foot">
+      <div>
+        <strong>FW SOLUTIONS INFORMATICA LTDA</strong> — Varejo de Eletrônicos & Eletrodomésticos
+      </div>
+      <small>Endereço: Rua Canudos, 187 • E‑mail: <a href="mailto:denise@fwsolutionsinformatica.org">denise@fwsolutionsinformatica.org</a></small>
+      <small>© <span id="year"></span> FW SOLUTIONS. Todos os direitos reservados.</small>
+    </div>
+  </footer>
+
+  <!-- =======================  Modal: Formulário de contato ======================= -->
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="contactTitle">
+    <div class="dialog" role="document">
+      <div class="dialog__hd">
+        <h3 class="dialog__title" id="contactTitle">Fale com a FW</h3>
+        <button class="close" data-close aria-label="Fechar">✕</button>
+      </div>
+      <div class="dialog__bd">
+        <form id="contactForm" novalidate>
+          <div class="form__row">
+            <div>
+              <label for="nome">Seu nome</label>
+              <input id="nome" name="nome" type="text" placeholder="Ex.: Denise Silva" autocomplete="name" required />
+              <div class="helper">Como devemos chamar você</div>
+              <div class="error" id="err-nome">Informe seu nome.</div>
+            </div>
+            <div>
+              <label for="email">E‑mail</label>
+              <input id="email" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" required />
+              <div class="helper">Usamos somente para responder sua mensagem</div>
+              <div class="error" id="err-email">Forneça um e‑mail válido.</div>
+            </div>
+          </div>
+          <div>
+            <label for="assunto">Assunto</label>
+            <input id="assunto" name="assunto" type="text" placeholder="Orçamento para notebook / Smart TV / Casa inteligente" required />
+            <div class="error" id="err-assunto">Descreva um assunto.</div>
+          </div>
+          <div>
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Conte em poucas linhas como podemos ajudar"></textarea>
+          </div>
+          <div class="divider" role="separator"></div>
+          <div class="helper">Ao enviar, você concorda com um contato por e‑mail. Não compartilhamos seus dados com terceiros.</div>
+        </form>
+      </div>
+      <div class="dialog__ft">
+        <button class="btn btn--ghost" data-close>Cancelar</button>
+        <button class="btn" id="sendBtn">Enviar mensagem</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================  Modal: Confirmação de envio ======================= -->
+  <div class="modal" id="okModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="okTitle">
+    <div class="dialog" role="document">
+      <div class="dialog__hd">
+        <h3 class="dialog__title" id="okTitle">Mensagem enviada ✔</h3>
+        <button class="close" data-close aria-label="Fechar">✕</button>
+      </div>
+      <div class="dialog__bd">
+        <p>
+          Obrigado por escrever para a FW. Registramos seu pedido e retornaremos por e‑mail em até 1 dia útil.
+          Caso precise complementar informações, basta responder ao mesmo tópico.
+        </p>
+      </div>
+      <div class="dialog__ft">
+        <button class="btn" data-close>Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================  Scripts ======================= -->
+  <script>
+    // Ano automático no rodapé
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Abertura dos modais de contato
+    const contactModal = document.getElementById('contactModal');
+    const okModal = document.getElementById('okModal');
+
+    function openModal(modal){
+      modal.setAttribute('aria-hidden','false');
+      // Foco no primeiro campo do formulário quando abrir o modal de contato
+      if(modal === contactModal){
+        setTimeout(() => document.getElementById('nome').focus(), 0);
+      }
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(modal){
+      modal.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+    }
+
+    const openers = [
+      document.getElementById('openContact'),
+      document.getElementById('openContactHero'),
+      document.getElementById('openContactCta'),
+      document.getElementById('openContactFooter')
+    ].filter(Boolean);
+
+    openers.forEach(btn => btn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      openModal(contactModal);
+    }));
+
+    document.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', ()=>{
+      closeModal(contactModal);
+      closeModal(okModal);
+    }));
+
+    // Fechar modal clicando fora do diálogo
+    [contactModal, okModal].forEach(m => m.addEventListener('click', (e)=>{
+      if(e.target === m) closeModal(m);
+    }));
+
+    // Validação simples e envio simulado do formulário (sem telefone, em conformidade)
+    const form = document.getElementById('contactForm');
+    const sendBtn = document.getElementById('sendBtn');
+
+    function showError(id){
+      const el = document.getElementById(id);
+      if(el) el.style.display = 'block';
+    }
+    function hideErrors(){
+      document.querySelectorAll('.error').forEach(e => e.style.display = 'none');
+    }
+
+    function isEmail(v){
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    }
+
+    sendBtn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      hideErrors();
+
+      const nome = document.getElementById('nome');
+      const email = document.getElementById('email');
+      const assunto = document.getElementById('assunto');
+
+      let ok = true;
+      if(!nome.value.trim()){ showError('err-nome'); ok=false; }
+      if(!isEmail(email.value.trim())){ showError('err-email'); ok=false; }
+      if(!assunto.value.trim()){ showError('err-assunto'); ok=false; }
+
+      if(!ok) return;
+
+      // Simula envio e mostra confirmação
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Enviando…';
+
+      setTimeout(()=>{
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Enviar mensagem';
+        form.reset();
+        closeModal(contactModal);
+        openModal(okModal);
+      }, 900);
+    });
+  </script>
+</body>
+</html>
